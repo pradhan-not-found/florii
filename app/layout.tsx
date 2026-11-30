@@ -41,7 +41,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", "@id": `${siteUrl}/#org`, name: "florii", url: siteUrl, logo: `${siteUrl}/logo.png`, sameAs },
-    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "florii", description, publisher: { "@id": `${siteUrl}/#org` }, inLanguage: "en" },
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "florii", alternateName: ["floriii", "florii flowers"], description, publisher: { "@id": `${siteUrl}/#org` }, inLanguage: "en" },
     {
       "@type": "SoftwareSourceCode", "@id": `${siteUrl}/#code`, name: "florii", description,
       codeRepository: sameAs[0], programmingLanguage: ["TypeScript", "React"], runtimePlatform: "React 18, React 19",
