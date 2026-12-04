@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <a href="https://floriii.vercel.app">Website</a> ·
-  <a href="https://floriii.vercel.app/flowers">Browse the flowers</a> ·
-  <a href="https://floriii.vercel.app/docs">Docs</a> ·
+  <a href="https://www.florii.art">Website</a> ·
+  <a href="https://www.florii.art/flowers">Browse the flowers</a> ·
+  <a href="https://www.florii.art/docs">Docs</a> ·
   <a href="https://github.com/pradhan-not-found/florii">GitHub</a>
 </p>
 
@@ -74,7 +74,7 @@ import { Botanical } from "florii";
 Every flower is also a plain SVG link. Drop it into any page, email, Notion doc or slide:
 
 ```html
-<img src="https://floriii.vercel.app/f/tulip.svg?color=%23e94a78&size=96" alt="Tulip" width="96" height="96" />
+<img src="https://www.florii.art/f/tulip.svg?color=%23e94a78&size=96" alt="Tulip" width="96" height="96" />
 ```
 
 Add `color`, `secondary`, `size` or `variant=filled` to the link.

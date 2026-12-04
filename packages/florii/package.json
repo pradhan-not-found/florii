@@ -3,7 +3,7 @@
   "version": "0.1.2",
   "description": "36 hand-painted flower and leaf SVG components for React, with seven decorations and gentle CSS animations. Typed, tree-shakeable, no dependencies.",
   "author": "pradhan-not-found",
-  "homepage": "https://floriii.vercel.app",
+  "homepage": "https://www.florii.art",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pradhan-not-found/florii.git",
@@ -14,7 +14,7 @@
   },
   "funding": {
     "type": "individual",
-    "url": "https://floriii.vercel.app/#sponsors"
+    "url": "https://www.florii.art/#sponsors"
   },
   "type": "module",
   "license": "MIT",

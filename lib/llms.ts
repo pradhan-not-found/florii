@@ -4,7 +4,7 @@
  */
 import { animationPresets, botanicalCatalog } from "@/packages/florii/src";
 
-export const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://floriii.vercel.app").replace(/\/$/, "");
+export const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.florii.art").replace(/\/$/, "");
 const repo = "https://github.com/pradhan-not-found/florii";
 const npm = "https://www.npmjs.com/package/florii";
 

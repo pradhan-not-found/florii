@@ -6,7 +6,7 @@ import { MINUTE, guard } from "@/lib/guard";
 
 /**
  * Every flower as a plain SVG file, so it can be used anywhere, React or not:
- *   <img src="https://floriii.vercel.app/f/rose.svg?color=%23e94a78&size=160" alt="Rose">
+ *   <img src="https://www.florii.art/f/rose.svg?color=%23e94a78&size=160" alt="Rose">
  * Options: color, secondary (CSS colours), size (16 to 1024), variant (doodle or filled).
  */
 const byFile = new Map(botanicalCatalog.map(item => [item.id.toLowerCase(), item.id as BotanicalName]));
@@ -16,7 +16,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
   const blocked = guard(request, "flower-file", { limit: 600, windowMs: 10 * MINUTE }); if (blocked) return blocked;
   const file = (await params).name.toLowerCase().replace(/\.svg$/, "").replace(/[^a-z]/g, "");
   const name = byFile.get(file);
-  if (!name) return new Response("Flower not found. See https://floriii.vercel.app/flowers for every name.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  if (!name) return new Response("Flower not found. See https://www.florii.art/flowers for every name.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const query = new URL(request.url).searchParams;
   const size = Math.min(1024, Math.max(16, Number(query.get("size")) || 120));
   const markup = renderToStaticMarkup(createElement(Botanical, {

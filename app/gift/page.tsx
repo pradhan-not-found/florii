@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const giftJsonLd = {
-  "@context": "https://schema.org", "@type": "WebApplication", name: "florii bouquet maker", url: "https://floriii.vercel.app/gift",
+  "@context": "https://schema.org", "@type": "WebApplication", name: "florii bouquet maker", url: "https://www.florii.art/gift",
   description: giftDescription, applicationCategory: "LifestyleApplication", operatingSystem: "Any", isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   featureList: ["Pick up to 15 hand-painted flowers", "Choose a wrapping paper", "Write a letter with a postage stamp", "Share as a short link", "Download as a card"],

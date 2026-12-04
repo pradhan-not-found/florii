@@ -61,7 +61,7 @@ export default function DocsPage() {
           <div className="anywhere">
             <h3>Not using React?</h3>
             <p>Every flower is also a plain SVG on this site. Drop it into any page, email, Notion or slide. Add <code>color</code>, <code>secondary</code>, <code>size</code> or <code>variant=filled</code> to the link.</p>
-            <div className="code-line"><code>{'<img src="https://floriii.vercel.app/f/tulip.svg" alt="Tulip">'}</code><button onClick={() => copy('<img src="https://floriii.vercel.app/f/tulip.svg?size=160" width="160" alt="Tulip">', "Image code copied")} aria-label="Copy image code"><Icon name="copy" size={14} /></button></div>
+            <div className="code-line"><code>{'<img src="https://www.florii.art/f/tulip.svg" alt="Tulip">'}</code><button onClick={() => copy('<img src="https://www.florii.art/f/tulip.svg?size=160" width="160" alt="Tulip">', "Image code copied")} aria-label="Copy image code"><Icon name="copy" size={14} /></button></div>
           </div>
           <FlowerPot />
         </div>

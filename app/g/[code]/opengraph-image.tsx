@@ -42,7 +42,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ display: "flex", alignItems: "center", padding: "16px 28px", borderRadius: 999, background: "#131316", color: "#ffffff", fontSize: 24, fontWeight: 500 }}>open your envelope →</div>
-          <div style={{ display: "flex", fontSize: 21, color: "#8a8a93" }}>floriii.vercel.app</div>
+          <div style={{ display: "flex", fontSize: 21, color: "#8a8a93" }}>florii.art</div>
         </div>
       </div>
       <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>

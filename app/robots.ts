@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "https://floriii.vercel.app";
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://www.florii.art";
 
 export default function robots(): MetadataRoute.Robots {
   const disallow = ["/admin", "/api/", "/g/"];
