@@ -188,7 +188,9 @@ export function GiftMaker({ shared }: { shared?: Gift | null } = {}) {
   }, []);
 
   const [linking, setLinking] = useState(false);
-  async function makeLink() { setLinking(true); try { return `${window.location.origin}/g/${await pack(gift)}`; } finally { setLinking(false); } } // the gift travels inside the link; nothing is stored
+  // the gift travels inside the link; nothing is stored. Shared links always carry the real address, except while developing locally.
+  const linkOrigin = () => /^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? window.location.origin : (process.env.NEXT_PUBLIC_SITE_URL || "https://www.florii.art").replace(/\/$/, "");
+  async function makeLink() { setLinking(true); try { return `${linkOrigin()}/g/${await pack(gift)}`; } finally { setLinking(false); } }
   const set = (patch: Partial<Gift>) => setGift(current => ({ ...current, ...patch }));
   const ready = (gift.mode === "letter" || gift.flowers.length > 0) && (gift.mode === "bouquet" || gift.message.trim().length > 0);
 
