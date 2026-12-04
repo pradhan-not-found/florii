@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 export type BotanicalVariant = "doodle" | "filled";
 export type AnimationPreset = "none" | "bloom" | "sway" | "float" | "rotate" | "pulse" | "fall";
 export type BotanicalCategory = "flower" | "leaf" | "nature";
-export type BotanicalName = "Daisy" | "Tulip" | "Rose" | "Sunflower" | "Poppy" | "CherryBlossom" | "Lotus" | "Lavender" | "Daffodil" | "Cosmos" | "Marigold" | "Anemone" | "Hibiscus" | "Dahlia" | "Peony" | "ForgetMeNot" | "Plumeria" | "Lily" | "Bluebell" | "Hydrangea" | "Iris" | "Camellia" | "Zinnia" | "Orchid" | "Carnation" | "Magnolia" | "Pansy" | "Protea" | "Leaf" | "Fern" | "Monstera" | "Sprig" | "Vine" | "Butterfly" | "Mushroom" | "Clover";
+export type BotanicalName = "Daisy" | "Tulip" | "Rose" | "Sunflower" | "Poppy" | "CherryBlossom" | "Lotus" | "Lavender" | "Daffodil" | "Cosmos" | "Marigold" | "Anemone" | "Hibiscus" | "Dahlia" | "Peony" | "ForgetMeNot" | "Plumeria" | "Lily" | "Bluebell" | "Hydrangea" | "Iris" | "Camellia" | "Zinnia" | "Orchid" | "Carnation" | "Magnolia" | "Pansy" | "Protea" | "Cornflower" | "MorningGlory" | "Poinsettia" | "PassionFlower" | "Leaf" | "Fern" | "Monstera" | "Sprig" | "Vine" | "Butterfly" | "Mushroom" | "Clover";
 
 export interface BotanicalProps {
   size?: number | string;
@@ -65,6 +65,10 @@ export const botanicalCatalog: readonly BotanicalItem[] = [
   { id: "Magnolia", name: "Magnolia", category: "flower", color: "#F6D6E4", secondaryColor: "#C98AA8", description: "Large cupped petals blushing at the base." },
   { id: "Pansy", name: "Pansy", category: "flower", color: "#7A5CC9", secondaryColor: "#F2C94C", description: "A velvet face with a sunny center and dark whiskers." },
   { id: "Protea", name: "Protea", category: "flower", color: "#E8879A", secondaryColor: "#F3D7B0", description: "Pointed bracts cupping a soft, fuzzy crown." },
+  { id: "Cornflower", name: "Cornflower", category: "flower", color: "#7F9FE0", secondaryColor: "#5B4B9A", description: "Toothed blue florets around a deep indigo heart." },
+  { id: "MorningGlory", name: "Morning glory", category: "flower", color: "#8E7FE0", secondaryColor: "#F2DE9B", description: "A wide violet trumpet with a soft starry throat." },
+  { id: "Poinsettia", name: "Poinsettia", category: "flower", color: "#D9605A", secondaryColor: "#E8C25A", description: "Pointed crimson bracts around little golden buds." },
+  { id: "PassionFlower", name: "Passion flower", category: "flower", color: "#EBB3CB", secondaryColor: "#5E3F94", description: "Blush petals under a banded ring of fine violet filaments." },
   { id: "Leaf", name: "Little leaf", category: "leaf", color: "#9AAD8B", secondaryColor: "#657B60", description: "A simple leaf with a gently curved stem." },
   { id: "Fern", name: "Fern", category: "leaf", color: "#90A88C", secondaryColor: "#667F68", description: "A delicate frond with pairs of tapering leaves." },
   { id: "Monstera", name: "Monstera", category: "leaf", color: "#8DA58A", secondaryColor: "#58775B", description: "A broad tropical leaf with sculptural cutouts." },
@@ -268,7 +272,24 @@ function ProteaArt({ color, secondary }: ArtProps) {
   return <><path d="M120 168v58" stroke="#5E9B57" strokeWidth="6" strokeLinecap="round" /><path d="M120 206c-22 0-34-12-38-28 20-2 34 8 38 28Z" fill="#5E9B57" />{ring(9).map(i => <path key={i} d="M120 168C106 140 106 100 120 70c14 30 14 70 0 98Z" fill={color} transform={`rotate(${(i - 4) * 16} 120 168)`} />)}<ellipse cx="120" cy="116" rx="30" ry="40" fill={secondary} />{ring(12).map(i => <path key={"h" + i} d="M120 84v12" stroke="#d8b48a" strokeWidth="3" strokeLinecap="round" transform={`rotate(${i * 30} 120 116)`} />)}{ring(5).map(i => <path key={"f" + i} d="M120 168C110 150 110 128 120 110c10 18 10 40 0 58Z" fill={color} opacity=".9" transform={`rotate(${(i - 2) * 22} 120 168)`} />)}</>;
 }
 
-const artwork: Record<BotanicalName, (props: ArtProps) => ReactNode> = { Daisy: DaisyArt, Tulip: TulipArt, Rose: RoseArt, Sunflower: SunflowerArt, Poppy: PoppyArt, CherryBlossom: CherryBlossomArt, Lotus: LotusArt, Lavender: LavenderArt, Daffodil: DaffodilArt, Cosmos: CosmosArt, Marigold: MarigoldArt, Anemone: AnemoneArt, Hibiscus: HibiscusArt, Dahlia: DahliaArt, Peony: PeonyArt, ForgetMeNot: ForgetMeNotArt, Plumeria: PlumeriaArt, Lily: LilyArt, Bluebell: BluebellArt, Hydrangea: HydrangeaArt, Iris: IrisArt, Camellia: CamelliaArt, Zinnia: ZinniaArt, Orchid: OrchidArt, Carnation: CarnationArt, Magnolia: MagnoliaArt, Pansy: PansyArt, Protea: ProteaArt, Leaf: LeafArt, Fern: FernArt, Monstera: MonsteraArt, Sprig: SprigArt, Vine: VineArt, Butterfly: ButterflyArt, Mushroom: MushroomArt, Clover: CloverArt };
+function CornflowerArt({ color, secondary }: ArtProps) {
+  return <>{ring(10).map(i => <path key={i} d="M120 118 101 44l6-15 6 10 7-15 7 15 6-10 6 15Z" fill={color} transform={`rotate(${i * 36} 120 120)`} />)}{ring(10).map(i => <path key={"v" + i} d="M120 112V44" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".25" transform={`rotate(${i * 36} 120 120)`} />)}{ring(10).map(i => <path key={"m" + i} d="m120 120-11-42 5-7 6 6 6-6 5 7Z" fill={secondary} transform={`rotate(${i * 36 + 18} 120 120)`} />)}<circle cx="120" cy="120" r="18" fill={secondary} />{ring(8).map(i => <circle key={"d" + i} cx="120" cy="108" r="2.4" fill={color} opacity=".8" transform={`rotate(${i * 45} 120 120)`} />)}<circle cx="120" cy="120" r="4" fill={color} opacity=".8" /></>;
+}
+
+function MorningGloryArt({ color, secondary }: ArtProps) {
+  return <>{ring(5).map(i => <ellipse key={i} cx="120" cy="72" rx="54" ry="50" fill={color} transform={`rotate(${i * 72} 120 120)`} />)}<circle cx="120" cy="120" r="50" fill="#fff" opacity=".18" /><circle cx="120" cy="120" r="32" fill="#fff" opacity=".2" />{ring(5).map(i => <path key={"s" + i} d="M120 120 113 44l7-8 7 8Z" fill="#fff" opacity=".32" transform={`rotate(${i * 72} 120 120)`} />)}<circle cx="120" cy="120" r="17" fill={secondary} /><circle cx="120" cy="120" r="7" fill="#fff" opacity=".75" />{ring(5).map(i => <circle key={"a" + i} cx="120" cy="111" r="2" fill="#fff" opacity=".85" transform={`rotate(${i * 72} 120 120)`} />)}</>;
+}
+
+function PoinsettiaArt({ color, secondary }: ArtProps) {
+  const bract = "M120 120C99 96 101 58 120 24c19 34 21 72 0 96Z";
+  return <>{ring(5).map(i => <path key={"g" + i} d="M120 120C94 92 96 46 120 12c24 34 26 80 0 108Z" fill="#5E9B57" transform={`rotate(${i * 72 + 36} 120 120)`} />)}{ring(6).map(i => <path key={i} d={bract} fill={color} transform={`rotate(${i * 60} 120 120)`} />)}{ring(6).map(i => <path key={"i" + i} d="M120 120c-12-14-12-38 0-58 12 20 12 44 0 58Z" fill={color} transform={`rotate(${i * 60 + 30} 120 120)`} />)}{ring(6).map(i => <path key={"r" + i} d="M120 112V40" stroke="#7d2a2a" strokeWidth="2" strokeLinecap="round" opacity=".28" transform={`rotate(${i * 60} 120 120)`} />)}{ring(6).map(i => <path key={"h" + i} d="M120 102c-6-14-6-28 0-40" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity=".2" transform={`rotate(${i * 60 + 30} 120 120)`} />)}{[[120, 120], [111, 113], [129, 113], [113, 128], [127, 128], [120, 107], [120, 133]].map(([x, y]) => <g key={x + "-" + y}><circle cx={x} cy={y} r="5.5" fill={secondary} /><circle cx={x} cy={y} r="2" fill="#a83a2e" opacity=".6" /></g>)}</>;
+}
+
+function PassionFlowerArt({ color, secondary }: ArtProps) {
+  return <>{ring(10).map(i => <ellipse key={i} cx="120" cy="66" rx="15" ry="42" fill={color} transform={`rotate(${i * 36 + (i % 2) * 4} 120 120)`} />)}{ring(10).map(i => <path key={"h" + i} d="M120 106V46" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".3" transform={`rotate(${i * 36} 120 120)`} />)}{ring(48).map(i => <path key={"f" + i} d="M120 94V48" stroke={secondary} strokeWidth="2.4" strokeLinecap="round" transform={`rotate(${i * 7.5} 120 120)`} />)}{ring(48).map(i => <path key={"w" + i} d="M120 72v-9" stroke="#fff" strokeWidth="2.6" transform={`rotate(${i * 7.5} 120 120)`} />)}<circle cx="120" cy="120" r="30" fill={secondary} /><circle cx="120" cy="120" r="10" fill="#9bb870" />{ring(5).map(i => <g key={"a" + i} transform={`rotate(${i * 72} 120 120)`}><path d="M120 120v-18" stroke="#9bb870" strokeWidth="3" strokeLinecap="round" /><ellipse cx="120" cy="99" rx="7" ry="4" fill="#e8c25a" /></g>)}{ring(3).map(i => <g key={"t" + i} transform={`rotate(${i * 120 + 60} 120 120)`}><path d="M120 116v-14" stroke="#7a4a3a" strokeWidth="2.4" strokeLinecap="round" /><circle cx="120" cy="101" r="3" fill="#7a4a3a" /></g>)}</>;
+}
+
+const artwork: Record<BotanicalName, (props: ArtProps) => ReactNode> = { Daisy: DaisyArt, Tulip: TulipArt, Rose: RoseArt, Sunflower: SunflowerArt, Poppy: PoppyArt, CherryBlossom: CherryBlossomArt, Lotus: LotusArt, Lavender: LavenderArt, Daffodil: DaffodilArt, Cosmos: CosmosArt, Marigold: MarigoldArt, Anemone: AnemoneArt, Hibiscus: HibiscusArt, Dahlia: DahliaArt, Peony: PeonyArt, ForgetMeNot: ForgetMeNotArt, Plumeria: PlumeriaArt, Lily: LilyArt, Bluebell: BluebellArt, Hydrangea: HydrangeaArt, Iris: IrisArt, Camellia: CamelliaArt, Zinnia: ZinniaArt, Orchid: OrchidArt, Carnation: CarnationArt, Magnolia: MagnoliaArt, Pansy: PansyArt, Protea: ProteaArt, Cornflower: CornflowerArt, MorningGlory: MorningGloryArt, Poinsettia: PoinsettiaArt, PassionFlower: PassionFlowerArt, Leaf: LeafArt, Fern: FernArt, Monstera: MonsteraArt, Sprig: SprigArt, Vine: VineArt, Butterfly: ButterflyArt, Mushroom: MushroomArt, Clover: CloverArt };
 
 export function Botanical({ name, size = 120, color, secondaryColor, speed = 4, animate = "none", interactive = false, className = "", style, title, variant = "doodle", filterId }: BotanicalProps & { name: BotanicalName }) {
   const item = catalogByName[name] || catalogByName.Daisy;
@@ -313,6 +334,10 @@ export const Carnation = (props: BotanicalProps) => <Botanical name="Carnation" 
 export const Magnolia = (props: BotanicalProps) => <Botanical name="Magnolia" {...props} />;
 export const Pansy = (props: BotanicalProps) => <Botanical name="Pansy" {...props} />;
 export const Protea = (props: BotanicalProps) => <Botanical name="Protea" {...props} />;
+export const Cornflower = (props: BotanicalProps) => <Botanical name="Cornflower" {...props} />;
+export const MorningGlory = (props: BotanicalProps) => <Botanical name="MorningGlory" {...props} />;
+export const Poinsettia = (props: BotanicalProps) => <Botanical name="Poinsettia" {...props} />;
+export const PassionFlower = (props: BotanicalProps) => <Botanical name="PassionFlower" {...props} />;
 export const Leaf = (props: BotanicalProps) => <Botanical name="Leaf" {...props} />;
 export const Fern = (props: BotanicalProps) => <Botanical name="Fern" {...props} />;
 export const Monstera = (props: BotanicalProps) => <Botanical name="Monstera" {...props} />;

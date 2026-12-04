@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b>36 hand-painted botanicals and 7 decorations, as typed and animated SVG components for React.</b><br />
+  <b>40 hand-painted botanicals and 7 decorations, as typed and animated SVG components for React.</b><br />
   Recolor them, set them swaying, and plant them anywhere a page feels a little empty.
 </p>
 
