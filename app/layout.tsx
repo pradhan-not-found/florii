@@ -3,6 +3,7 @@ import { VisitorTracker } from "./components/visitor-tracker";
 import { VisitorsProvider } from "./components/initial-visitors";
 import { cachedVisitorTotal } from "@/lib/supabase";
 import { botanicalCatalog } from "@/packages/florii/src";
+import { projectLinks } from "@/config/project";
 import { JsonLd } from "@/lib/seo";
 import "./globals.css";
 import "@/packages/florii/src/styles.css";
@@ -36,7 +37,8 @@ export const metadata: Metadata = {
 };
 
 // Who makes florii, where the code lives and what it is: one connected graph for search and AI engines.
-const sameAs = ["https://github.com/pradhan-not-found/florii", "https://www.npmjs.com/package/florii"];
+// every official profile, so search engines can tie the name "florii" to this site with confidence
+const sameAs = ["https://github.com/pradhan-not-found/florii", "https://www.npmjs.com/package/florii", ...(projectLinks.x ? [projectLinks.x] : [])];
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [

@@ -33,6 +33,7 @@ florii is made for websites that want warmth without heavy images: landing pages
 
 - [Documentation](${site}/docs): install, import the styles, and use a flower. Full props reference.
 - [Flower library](${site}/flowers): every flower and decoration, with live recoloring, copyable code and SVG downloads.
+- Every flower has its own page at ${site}/flowers/<name> (for example ${site}/flowers/rose) with its React code, plain SVG link, colors and answers to common questions.
 - [Full reference for AI assistants](${site}/llms-full.txt): every component, prop and flower in one plain-text file.
 
 ## Use it
@@ -105,7 +106,7 @@ Animations are plain CSS, run on the compositor, and stop automatically for peop
 
 ## Flowers
 
-${flowers.map(f => `- **${f.name}** (\`<${f.id} />\`): ${f.description}`).join("\n")}
+${flowers.map(f => `- **${f.name}** (\`<${f.id} />\`): ${f.description} Page: ${site}/flowers/${f.id.toLowerCase()} · SVG: ${site}/f/${f.id.toLowerCase()}.svg`).join("\n")}
 
 ## Leaves and nature
 

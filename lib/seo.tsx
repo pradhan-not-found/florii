@@ -51,7 +51,7 @@ export function flowerList() {
     name: "florii flowers and botanicals", numberOfItems: botanicalCatalog.length,
     itemListElement: botanicalCatalog.map((item, index) => ({
       "@type": "ListItem", position: index + 1,
-      item: { "@type": "CreativeWork", name: item.name, description: item.description, url: `${site}/flowers#${item.id}`, license: "https://opensource.org/licenses/MIT" },
+      item: { "@type": "CreativeWork", name: item.name, description: item.description, url: `${site}/flowers/${item.id.toLowerCase()}`, image: `${site}/f/${item.id.toLowerCase()}.svg?size=512`, license: "https://opensource.org/licenses/MIT" },
     })),
   };
 }

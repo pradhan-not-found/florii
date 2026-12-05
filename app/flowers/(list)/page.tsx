@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { Botanical, botanicalCatalog, FlowerCorner, BotanicalDivider, VineBorder, Petals, LeafConfetti, FlowerWreath, FlowerGarland } from "@/packages/florii/src";
 import type { BotanicalName, BotanicalVariant } from "@/packages/florii/src";
-import { FlowerPreview } from "../components/flower-preview";
-import { SiteHeader } from "../components/site-header";
-import { GardenFooter } from "../components/garden-footer";
-import { Icon } from "../components/icons";
-import { useCopy } from "../components/copy";
-import d from "../docs/docs.module.css";
+import { FlowerPreview } from "../../components/flower-preview";
+import { SiteHeader } from "../../components/site-header";
+import { GardenFooter } from "../../components/garden-footer";
+import { Icon } from "../../components/icons";
+import { useCopy } from "../../components/copy";
+import d from "../../docs/docs.module.css";
 
 type DecorationName = "FlowerCorner" | "BotanicalDivider" | "VineBorder" | "Petals" | "LeafConfetti" | "FlowerWreath" | "FlowerGarland";
 const decorations: { id: DecorationName; name: string; description: string }[] = [
@@ -93,7 +93,7 @@ export default function FlowersPage() {
         {flowers.map(item => <article key={item.id} className="flower">
           <button className="flower-hit" onClick={() => setSelected(item.id)} aria-label={"Preview " + item.name} />
           <div className="flower-art"><Botanical name={item.id} size={96} variant={variant} animate="sway" speed={4} interactive title="" /></div>
-          <div className="flower-meta"><div><h3>{item.name}</h3><code>{"<" + item.id + " />"}</code></div><div className="flower-actions"><button onClick={() => copy(code(item.id, variant), item.name + " code copied")} aria-label={"Copy code for " + item.name} title="Copy code"><Icon name="copy" size={15} /></button><button onClick={event => { if (downloadSvg(event.currentTarget, item.id)) copy("", item.name + " SVG downloaded"); }} aria-label={"Download " + item.name + " as SVG"} title="Download SVG"><Icon name="download" size={15} /></button></div></div>
+          <div className="flower-meta"><div><h3><a className="flower-link" href={"/flowers/" + item.id.toLowerCase()}>{item.name}</a></h3><code>{"<" + item.id + " />"}</code></div><div className="flower-actions"><button onClick={() => copy(code(item.id, variant), item.name + " code copied")} aria-label={"Copy code for " + item.name} title="Copy code"><Icon name="copy" size={15} /></button><button onClick={event => { if (downloadSvg(event.currentTarget, item.id)) copy("", item.name + " SVG downloaded"); }} aria-label={"Download " + item.name + " as SVG"} title="Download SVG"><Icon name="download" size={15} /></button></div></div>
         </article>)}
         {!flowers.length && <p className="empty">No flowers match “{query}”.</p>}
       </div> : <div className="flower-grid decorations">
