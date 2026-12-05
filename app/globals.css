@@ -1039,6 +1039,7 @@ a.star-button:hover{background:#2a2a30 !important;border-color:#2a2a30 !importan
 
 /* a near-white logo gets a dark tile so it never disappears on a light page */
 .favicon.is-light{background:#131316;padding:2px;box-sizing:content-box}
+.favicon.is-badge{background:var(--logo-bg,#fff);object-fit:contain}
 /* short laptop screens: the payment column fits without scrolling */
 @media (max-height:720px) and (min-width:901px){
   .co{--gap:11px}
@@ -1308,6 +1309,9 @@ a.star-button:hover{background:#2a2a30 !important;border-color:#2a2a30 !importan
 .plot-taken .favicon{position:absolute;inset:0;width:100% !important;height:100% !important;border-radius:inherit;display:block;box-sizing:border-box !important;object-fit:contain;padding:16% !important;background:transparent !important}
 .plot-taken .favicon.is-solid{object-fit:cover;padding:0 !important}
 .plot-taken:has(.favicon.is-light.is-loaded){background:#131316;box-shadow:0 0 0 1px #131316,0 4px 12px -8px rgba(19,19,22,.4)}
+/* a badge logo: its tile takes the badge's own colour, so the two read as one filled square */
+.plot-taken:has(.favicon.is-badge.is-loaded){background:var(--logo-bg,#fff);box-shadow:0 0 0 1px rgba(19,19,22,.08),0 4px 12px -8px rgba(19,19,22,.4)}
+.plot-taken .favicon.is-wide{object-fit:contain;padding:10% !important}
 .plot-initial{position:absolute;font-size:18px;font-weight:600;color:#131316}
 .plot-taken .favicon.is-loaded+.plot-initial{display:none}
 .plot-name{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:4px 10px;border-radius:999px;background:#131316;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:2}

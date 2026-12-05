@@ -131,36 +131,72 @@ function hostOf(link: string) {
 }
 
 /**
- * Looks at a loaded logo and says whether it is nearly white or nearly black, so it can be given a
- * contrasting tile (a white logo on a white page would otherwise vanish). Works because our icon route is same-origin.
+ * Looks at a loaded logo and decides how to show it. Works because our icon route is same-origin.
+ * - A badge (a filled shape with empty margins, like a dark square with letters on it) is trimmed to its
+ *   own edges, and its tile is painted in the badge's colour, so logo and tile read as one filled square.
+ * - A full-bleed square icon fills its tile edge to edge.
+ * - A loose logo (a glyph on transparency) sits centred; a nearly white one gets a dark tile so it doesn't vanish.
  */
-export function toneOf(img: HTMLImageElement): string[] {
+type LogoLook = { classes: string[]; crop?: string; edge?: string };
+export function lookOf(img: HTMLImageElement): LogoLook {
   try {
-    const size = 16, canvas = document.createElement("canvas");
+    const size = 256, canvas = document.createElement("canvas");
     canvas.width = canvas.height = size;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return [];
+    if (!ctx) return { classes: [] };
     ctx.drawImage(img, 0, 0, size, size);
     const { data } = ctx.getImageData(0, 0, size, size);
-    let total = 0, count = 0;
-    for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 3] < 60) continue; // ignore transparent pixels
-      total += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255; count++;
+    const at = (x: number, y: number) => (y * size + x) * 4;
+    // the margin is either see-through, or one flat colour that fills all four corners
+    const corners = [at(0, 0), at(size - 1, 0), at(0, size - 1), at(size - 1, size - 1)];
+    const near = (i: number, j: number) => Math.abs(data[i] - data[j]) + Math.abs(data[i + 1] - data[j + 1]) + Math.abs(data[i + 2] - data[j + 2]) < 30;
+    const flatMargin = corners.every(c => data[c + 3] > 200 && near(c, corners[0]));
+    const isMargin = (i: number) => data[i + 3] < 60 || (flatMargin && data[i + 3] > 200 && near(i, corners[0]));
+    let x0 = size, y0 = size, x1 = -1, y1 = -1, lightSum = 0, inkCount = 0;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const i = at(x, y);
+      if (isMargin(i)) continue;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      lightSum += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255; inkCount++;
     }
-    if (!count) return [];
-    const light = total / count;
+    if (!inkCount) return { classes: [] };
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const light = lightSum / inkCount;
     const tone = light > 0.8 ? ["is-light"] : light < 0.2 ? ["is-dark"] : [];
-    // a full square icon (no see-through edges) can fill its tile edge to edge
-    return count / (size * size) > 0.92 ? [...tone, "is-solid"] : tone;
-  } catch { return []; }
+    const fullBleed = !flatMargin && w > size * 0.94 && h > size * 0.94;
+    if (fullBleed) return { classes: [...tone, "is-solid"] };
+    // how much of the trimmed box the logo fills: a badge is close to a filled rectangle
+    let inside = 0;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!isMargin(at(x, y))) inside++;
+    if (inside / (w * h) < 0.9 || w < size * 0.3 || h < size * 0.3) return { classes: tone };
+    // the badge's own colour, read along its outer edge
+    let r = 0, g = 0, b = 0, n = 0;
+    const take = (x: number, y: number) => { const i = at(x, y); if (isMargin(i)) return; r += data[i]; g += data[i + 1]; b += data[i + 2]; n++; };
+    for (let x = x0; x <= x1; x++) { take(x, y0 + 1); take(x, y1 - 1); }
+    for (let y = y0; y <= y1; y++) { take(x0 + 1, y); take(x1 - 1, y); }
+    const edge = n ? `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})` : undefined;
+    const out = document.createElement("canvas");
+    out.width = w; out.height = h;
+    out.getContext("2d")?.drawImage(canvas, x0, y0, w, h, 0, 0, w, h);
+    const square = w / h > 0.9 && w / h < 1.1;
+    return { classes: ["is-badge", square ? "is-solid" : "is-wide"], crop: out.toDataURL("image/png"), edge };
+  } catch { return { classes: [] }; }
 }
 
 export function Favicon({ link, size = 16 }: { link: string; size?: number }) {
   const host = hostOf(link);
   const [failed, setFailed] = useState("");
   if (!host || failed === host) return null;
+  const onLoad = (img: HTMLImageElement) => {
+    if (img.dataset.looked) { img.classList.add("is-loaded"); return; } // the trimmed copy has loaded
+    img.dataset.looked = "1";
+    const look = lookOf(img);
+    img.classList.add(...look.classes);
+    if (look.edge) { img.style.setProperty("--logo-bg", look.edge); img.parentElement?.style.setProperty("--logo-bg", look.edge); }
+    if (look.crop) img.src = look.crop; else img.classList.add("is-loaded");
+  };
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="favicon" src={`/api/favicon?url=${encodeURIComponent(host)}`} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer" onLoad={e => { e.currentTarget.classList.add("is-loaded", ...toneOf(e.currentTarget)); }} onError={() => setFailed(host)} />;
+  return <img key={host} className="favicon" src={`/api/favicon?url=${encodeURIComponent(host)}`} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer" onLoad={e => onLoad(e.currentTarget)} onError={() => setFailed(host)} />;
 }
 
 /** Saves the sponsor's details for the checkout page. Kept in this tab only. */
