@@ -3,7 +3,7 @@
 import { projectLinks } from "@/config/project";
 import { formatCount as format, useCounts } from "./use-counts";
 import { Icon } from "./icons";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const compactCount = (value: number) => new Intl.NumberFormat("en-US", {
   notation: value >= 10000 ? "compact" : "standard",
@@ -35,56 +35,6 @@ function LiveCount({ value }: { value: number }) {
       return <span key={text.length - i} className="odo-digit" aria-hidden="true"><span style={{ transform: `translateY(-${(ready ? Number(char) : 0) * 10}%)`, transitionDelay: counting ? `${order * 90}ms` : undefined }}>{"0123456789".split("").map(d => <span key={d}>{d}</span>)}</span></span>;
     })}
   </span>;
-}
-
-type Gazer = { login: string; avatar: string; url: string };
-
-/** Hover card under the star button: the people who starred florii, newest first. Loads on first hover. */
-function Stargazers({ stars }: { stars: number | null }) {
-  const [people, setPeople] = useState<Gazer[] | null>(null);
-  const [asked, setAsked] = useState(false);
-  // the list is fetched the first time someone hovers or focuses the star button
-  useEffect(() => {
-    const ask = () => setAsked(true);
-    window.addEventListener("florii-stargazers", ask);
-    return () => window.removeEventListener("florii-stargazers", ask);
-  }, []);
-  useEffect(() => {
-    if (!asked) return;
-    fetch("/api/stargazers").then(r => r.ok ? r.json() : null).then(data => setPeople(Array.isArray(data?.people) ? data.people : [])).catch(() => setPeople([]));
-  }, [asked]);
-  // a normal mouse wheel scrolls the row of faces sideways
-  const row = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const wheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || el.scrollWidth <= el.clientWidth) return;
-      event.preventDefault();
-      el.scrollLeft += event.deltaY;
-    };
-    el.addEventListener("wheel", wheel, { passive: false });
-    return () => el.removeEventListener("wheel", wheel);
-  }, [people]);
-  const all = projectLinks.github.replace(/\/$/, "") + "/stargazers";
-  const count = stars ?? people?.length ?? null;
-  return <div className="star-pop" role="group" aria-label="People who starred florii">
-    <div className="star-pop-head">
-      <strong>{count === null ? "stargazers" : `starred by ${format(count)} ${count === 1 ? "person" : "people"}`}</strong>
-      <a href={all} target="_blank" rel="noreferrer">see all</a>
-    </div>
-    {people !== null && people.length === 0 ? <a className="star-pop-empty" href={all} target="_blank" rel="noreferrer">see everyone who starred florii on GitHub <Icon name="external" size={12} /></a> :
-    <div className="star-pop-row" ref={row}>
-      {people === null
-        ? Array.from({ length: 4 }, (_, i) => <span key={i} className="star-face star-face-wait" aria-hidden="true" />)
-        : people.map(person => <a key={person.login} className="star-face" href={person.url} target="_blank" rel="noreferrer" title={"@" + person.login} aria-label={"@" + person.login + " on GitHub"}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={person.avatar} alt="" width={40} height={40} loading="lazy" referrerPolicy="no-referrer" />
-        </a>)}
-      <a className="star-face star-face-more" href={all} target="_blank" rel="noreferrer" aria-label="See everyone who starred florii" title="See everyone"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></a>
-    </div>}
-    <a className="star-pop-cta" href={projectLinks.github} target="_blank" rel="noreferrer"><Icon name="star" size={13} filled />star florii and join them</a>
-  </div>;
 }
 
 export function SiteHeader() {
@@ -128,7 +78,7 @@ export function SiteHeader() {
           <span>visitors</span>
         </span>
         {projectLinks.github
-          ? <div className="star-wrap" onPointerEnter={() => window.dispatchEvent(new Event("florii-stargazers"))} onFocus={() => window.dispatchEvent(new Event("florii-stargazers"))}><a className="star-button" href={projectLinks.github} target="_blank" rel="noreferrer" aria-label={starLabel}>{starContent}</a><Stargazers stars={stars} /></div>
+          ? <a className="star-button" href={projectLinks.github} target="_blank" rel="noreferrer" aria-label={starLabel}>{starContent}</a>
           : <span className="star-button" aria-disabled="true" aria-label={starLabel} title={starLabel}>{starContent}</span>}
       </div>
     </div>
