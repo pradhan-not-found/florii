@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { VisitorTracker } from "./components/visitor-tracker";
 import { VisitorsProvider } from "./components/initial-visitors";
 import { cachedVisitorTotal } from "@/lib/supabase";
+import { cachedStars } from "@/lib/github";
 import { botanicalCatalog } from "@/packages/florii/src";
 import { projectLinks } from "@/config/project";
 import { JsonLd } from "@/lib/seo";
@@ -63,6 +64,7 @@ const jsonLd = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [visitors, stars] = await Promise.all([cachedVisitorTotal(), cachedStars()]);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -70,7 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* Safari (and every iOS browser) paints SVG filters on the CPU; mark it so the grain filter can be skipped there */}
         <script dangerouslySetInnerHTML={{ __html: `if(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent))document.documentElement.classList.add("webkit")` }} />
       </head>
-      <body><VisitorTracker /><VisitorsProvider value={await cachedVisitorTotal()}>{children}</VisitorsProvider></body>
+      <body><VisitorTracker /><VisitorsProvider value={visitors} stars={stars}>{children}</VisitorsProvider></body>
     </html>
   );
 }

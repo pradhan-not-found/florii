@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { InitialVisitors } from "./initial-visitors";
+import { InitialStars, InitialVisitors } from "./initial-visitors";
 import { githubRepo } from "@/config/project";
 
 export const formatCount = (value: number) => new Intl.NumberFormat("en-US").format(value);
@@ -17,7 +17,8 @@ const visitorBase = 100;
 
 /** Live GitHub stars and visitor count. */
 export function useCounts() {
-  const [stars, setStars] = useState<number | null>(null);
+  // the server sends the star count with the page, so it shows on the first paint
+  const [stars, setStars] = useState<number | null>(useContext(InitialStars));
   // null until the first number arrives (the last known one is shown straight away)
   const initial = useContext(InitialVisitors);
   const [visitors, setVisitors] = useState<number | null>(initial === null ? null : visitorBase + initial);
@@ -25,7 +26,7 @@ export function useCounts() {
   useEffect(() => {
     // stars: show the last known number at once, then keep it live (every minute and when the tab is focused)
     const cached = readCache("florii-stars");
-    if (cached !== null) setStars(cached);
+    if (cached !== null) setStars(current => current ?? cached);
     const refreshStars = () => {
       if (!githubRepo() || document.visibilityState !== "visible") return;
       fetch("/api/stars", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => {
