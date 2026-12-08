@@ -21,13 +21,9 @@ const COUNTRY_LIST = (() => {
 })();
 const flagOf = (code: string) => (NO_FLAG.has(code) ? undefined : code);
 const STORAGE_KEY = "florii-sponsor";
-const PRICE = "$49.99";
-const PRICES = { card: "$49.99", upi: "₹4,199" } as const;
-type Method = keyof typeof PRICES;
-/** Amount choices in the smallest unit. The first is the minimum; the server checks the bounds again. */
-const AMOUNTS: Record<Method, number[]> = { card: [4999, 9900, 19900], upi: [419900, 829900, 1659900] };
-// any amount from the gateway's own minimum ($1 or ₹1) up to a cap that stops typos becoming huge charges
-const LIMITS: Record<Method, [number, number]> = { card: [100, 500000], upi: [100, 42000000] };
+type Method = "card" | "upi";
+/** Sponsors choose their own amount. The only floor is the payment gateway's own minimum, $1 or ₹1 (in the smallest unit); the server checks it again. */
+const MINIMUM: Record<Method, number> = { card: 100, upi: 100 };
 const money = (minor: number, method: Method) => new Intl.NumberFormat(method === "upi" ? "en-IN" : "en-US", { style: "currency", currency: method === "upi" ? "INR" : "USD", minimumFractionDigits: method === "upi" || minor % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(minor / 100);
 /** A country's flag, served from /public/flags (emoji flags don't show on Windows). */
 // eslint-disable-next-line @next/next/no-img-element
@@ -256,7 +252,6 @@ export function SponsorCheckout() {
   const [city, setCity] = useState("");
   const [postal, setPostal] = useState("");
   const [copied, setCopied] = useState(false);
-  const [choice, setChoice] = useState(0); // index into AMOUNTS, or -1 for a custom amount
   const [custom, setCustom] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "qr" | "paid" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -290,7 +285,7 @@ export function SponsorCheckout() {
     if (!name.trim()) { fail("Add your full name."); return; }
     if (!address.trim() || !city.trim()) { fail("Add your billing address and city."); return; }
     if (phone.trim() && !isValidPhoneNumber(phone, country)) { fail(`That doesn't look like a ${countryName(country)} phone number.`); return; }
-    if (!amountOk) { fail(`Choose an amount between ${money(LIMITS[method][0], method)} and ${money(LIMITS[method][1], method)}.`); return; }
+    if (!amountOk) { fail(custom ? `Enter an amount of at least ${money(MINIMUM[method], method)}.` : "Enter the amount you’d like to give."); return; }
     setStatus("working"); setMessage("");
     await openSecureWindow("card");
   }
@@ -328,7 +323,7 @@ export function SponsorCheckout() {
     if (!name.trim()) { fail("Add your full name."); return; }
     if (!address.trim() || !city.trim()) { fail("Add your billing address and city."); return; }
     if (phone.trim() && !isValidPhoneNumber(phone, country)) { fail(`That doesn't look like a ${countryName(country)} phone number.`); return; }
-    if (!amountOk) { fail(`Choose an amount between ${money(LIMITS[method][0], method)} and ${money(LIMITS[method][1], method)}.`); return; }
+    if (!amountOk) { fail(custom ? `Enter an amount of at least ${money(MINIMUM[method], method)}.` : "Enter the amount you’d like to give."); return; }
     const mine = ++session.current;
     setStatus("working"); setMessage(""); setQr(null);
     try {
@@ -358,11 +353,11 @@ export function SponsorCheckout() {
   const fullAddress = [address.trim(), [city.trim(), postal.trim()].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   /** Formats the number as it's typed, the way that country writes it. */
   const typePhone = (value: string) => setPhone(new AsYouType(country).input(value.replace(/[^\d\s()+-]/g, "")));
-  const pick = (m: Method) => { if (status === "qr") cancelQr(); setMethod(m); if (m === "upi") { setCountry("IN"); setRegion("IN"); } if (choice === -1) setCustom(""); if (status === "error") setStatus("idle"); };
+  const pick = (m: Method) => { if (status === "qr") cancelQr(); setMethod(m); if (m === "upi") { setCountry("IN"); setRegion("IN"); } setCustom(""); if (status === "error") setStatus("idle"); };
   const customMinor = Math.round((Number(custom.replace(/[^\d.]/g, "")) || 0) * 100);
-  const amount = choice >= 0 ? AMOUNTS[method][choice] : customMinor;
-  const amountOk = amount >= LIMITS[method][0] && amount <= LIMITS[method][1];
-  const price = money(amountOk ? amount : AMOUNTS[method][0], method);
+  const amount = customMinor;
+  const amountOk = amount >= MINIMUM[method]; // any amount, no cap
+  const price = amountOk ? money(amount, method) : "—";
 
   const order = <aside className="co-order">
     <div className="co-order-inner">
@@ -380,7 +375,7 @@ export function SponsorCheckout() {
 
       <div className="co-item">
         <span className="co-item-art" aria-hidden="true"><Botanical name="Sunflower" size={58} title="" /></span>
-        <div className="co-item-text"><b>Sponsor spot</b><p>{amountOk && amount > AMOUNTS[method][0] ? `Lifetime listing and a shoutout on X, plus ${money(amount - AMOUNTS[method][0], method)} extra support` : "Lifetime listing on florii and a shoutout on X"}</p></div>
+        <div className="co-item-text"><b>Sponsor spot</b><p>Lifetime listing on florii and a shoutout on X</p></div>
         <strong>{price}</strong>
       </div>
 
@@ -456,10 +451,7 @@ export function SponsorCheckout() {
 
     <div className="co-field"><span>Amount</span>
       <div className="co-amount-box">
-        {choice === -1
-          ? <span className="co-custom-in"><b>{method === "upi" ? "₹" : "$"}</b><input autoFocus inputMode="decimal" value={custom} onChange={e => setCustom(e.target.value.replace(/[^\d.]/g, ""))} placeholder="Any amount" aria-label="Custom amount" />{custom && !amountOk && <em className="is-error">{amount < LIMITS[method][0] ? `at least ${money(LIMITS[method][0], method)}` : `at most ${money(LIMITS[method][1], method)}`}</em>}</span>
-          : <strong>{money(amount, method)}</strong>}
-        <button className="co-link" onClick={() => { setChoice(choice === -1 ? 0 : -1); setCustom(""); }}>{choice === -1 ? "Standard price" : "Custom amount"}</button>
+        <span className="co-custom-in"><b>{method === "upi" ? "₹" : "$"}</b><input autoFocus inputMode="decimal" value={custom} onChange={e => setCustom(e.target.value.replace(/[^\d.]/g, ""))} placeholder="Enter any amount" aria-label="Amount" />{custom && !amountOk && <em className="is-error">at least {money(MINIMUM[method], method)}</em>}</span>
       </div>
     </div>
 
@@ -477,7 +469,7 @@ export function SponsorCheckout() {
     </div>
 
     <button className="co-pay-btn" onClick={method === "upi" ? payByUpi : payByCard} disabled={status === "working"}>
-      {status === "working" ? (method === "upi" ? "Making your QR code…" : "Opening secure card form…") : method === "upi" ? `Show QR · ${price}` : `Pay ${price}`}
+      {status === "working" ? (method === "upi" ? "Making your QR code…" : "Opening secure card form…") : !amountOk ? "Enter an amount to continue" : method === "upi" ? `Show QR · ${price}` : `Pay ${price}`}
     </button>
   </>;
 

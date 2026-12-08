@@ -1,6 +1,6 @@
 /** Shared server-side handling of a sponsor checkout: validating input and saving the row. */
 import { supabaseInsert, supabasePatch } from "./supabase";
-import { SPONSOR_MAX, SPONSOR_MIN, SPONSOR_PRICES } from "./prices";
+import { SPONSOR_MIN, SPONSOR_PRICES } from "./prices";
 
 export type Method = "card" | "upi";
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -21,8 +21,9 @@ export function readSponsor(body: Record<string, unknown> | null, method: Method
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Add a valid email so we can reach you." };
   if (!name) return { error: "Add your full name." };
   if (!address) return { error: "Add your billing address." };
-  const requested = Number(body?.amount);
-  const amount = Number.isInteger(requested) && requested >= SPONSOR_MIN[method] && requested <= SPONSOR_MAX[method] ? requested : price.amount;
+  // the sponsor chooses the amount: anything from the gateway's own minimum ($1 or ₹1) up, with no cap
+  const amount = Number(body?.amount);
+  if (!Number.isInteger(amount) || amount < SPONSOR_MIN[method]) return { error: `Enter an amount of at least ${method === "upi" ? "₹1" : "$1"}.` };
   return { method, amount, currency: price.currency, product, link, description, email, name, phone, country, address, leadId };
 }
 

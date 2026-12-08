@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseInsert, supabasePatch } from "@/lib/supabase";
-import { SPONSOR_PRICES } from "@/lib/prices";
+import { SPONSOR_MIN, SPONSOR_PRICES } from "@/lib/prices";
 import { MINUTE, guard } from "@/lib/guard";
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -21,8 +21,8 @@ export async function POST(request: Request) {
   const fields = { product, link, description, email };
   const changed = await supabasePatch("florii_sponsors", `id=eq.${id}&status=eq.created`, fields);
   if (changed === 0) {
-    // a placeholder order id keeps the row valid until a real payment order replaces it
-    await supabaseInsert("florii_sponsors", { id, ...fields, amount: SPONSOR_PRICES.card.amount, currency: SPONSOR_PRICES.card.currency, razorpay_order_id: `lead_${id}`, status: "created" });
+    // a placeholder order id (and the minimum as a placeholder amount) keeps the row valid until a real payment order replaces it
+    await supabaseInsert("florii_sponsors", { id, ...fields, amount: SPONSOR_MIN.card, currency: SPONSOR_PRICES.card.currency, razorpay_order_id: `lead_${id}`, status: "created" });
   }
   return NextResponse.json({ ok: true });
 }

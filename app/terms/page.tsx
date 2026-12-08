@@ -23,7 +23,7 @@ export default function Page() {
       <h2>Sponsor spots</h2>
       <ul>
         <li><strong>What you get.</strong> Your product&apos;s name, link and short description in the sponsor section of the florii website, for as long as the site runs, and a shoutout on X.</li>
-        <li><strong>Price.</strong> $49.99 by card, or ₹4,199 by UPI in India, paid once. Prices include any taxes we are required to charge.</li>
+        <li><strong>Price.</strong> You choose the amount, paid once, by card or by UPI in India. The only minimum is our payment provider&apos;s, $1 or ₹1. The amount includes any taxes we are required to charge.</li>
         <li><strong>Review.</strong> We review each listing before it goes live, usually within 3 working days. We may decline listings that are unlawful, misleading, adult, hateful or harmful; if we do, you get a full refund.</li>
         <li><strong>Changes.</strong> You can ask us to update your link or description at any time.</li>
       </ul>

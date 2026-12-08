@@ -3,8 +3,8 @@ import { JsonLd, breadcrumbs } from "@/lib/seo";
 import { SponsorCheckout } from "./checkout";
 
 export const metadata: Metadata = {
-  title: "Sponsor florii: lifetime placement for $49.99",
-  description: "Get lifetime brand exposure for $49.99. Showcase your product on florii and get a dedicated shoutout on X. Secure payment by UPI or card, international cards accepted.",
+  title: "Sponsor florii: a lifetime spot, at any amount you choose",
+  description: "Get a lifetime spot for your brand on florii and a shoutout on X, for any amount you choose. Secure payment by UPI or card, international cards accepted.",
   alternates: { canonical: "/sponsor" },
   // a checkout, not a page to read: kept out of search; the sponsor section on the homepage is the one that ranks
   robots: { index: false, follow: true },
